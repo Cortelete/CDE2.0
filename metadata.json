@@ -1,0 +1,6 @@
+{
+  "name": "Clube do Estudante",
+  "description": "Portal de Estudos: revise as matérias através de flashcards",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

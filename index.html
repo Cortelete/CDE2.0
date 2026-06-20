@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Clube do Estudante - Portal de Estudos</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/css/style.css" />
+
+</head>
+<body class="bg-gray-900 text-gray-200 relative min-h-[100dvh] flex flex-col overflow-x-hidden">
+
+    <!-- Efeitos de Fundo -->
+    <div class="stars"></div>
+    <div class="twinkling"></div>
+    <div class="scanlines"></div>
+
+    <!-- Tela Principal (Hub de Disciplinas) -->
+    <div id="main-hub" class="relative flex-grow w-full flex flex-col items-center justify-center">
+        <div class="flex-grow w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col justify-center my-8 md:my-12">
+            <header class="text-center pb-8 flex-shrink-0">
+                <h1 class="glitch text-3xl md:text-5xl" data-text="Clube do Estudante">Clube do Estudante</h1>
+                <p id="hub-subtitle" class="tech-font mt-2 text-sm md:text-base">// Selecione a disciplina para iniciar os estudos.</p>
+            </header>
+
+            <div id="discipline-selection" class="flex-grow w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
+                <!-- Cards das disciplinas serão inseridos aqui pelo JavaScript -->
+            </div>
+
+            <div class="pt-12 pb-4 text-center flex-shrink-0">
+                <button id="open-readme-btn" class="tech-font text-gray-400 border border-gray-600 rounded-full px-4 py-2 text-xs md:text-sm hover:bg-gray-800 hover:text-white transition-all duration-300">
+                    Leia-me (Sobre o Projeto)
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tela de Categorias (Hub de Decks por Disciplina) -->
+    <div id="category-hub" class="hidden relative flex-grow w-full flex flex-col items-center justify-center">
+        <button
+            id="back-to-main-hub"
+            class="p-2 md:p-3 bg-gray-800/70 rounded-full transition-all duration-300 focus:outline-none ring-1 ring-gray-600 backdrop-blur-sm hover:bg-gray-700 hover:ring-gray-400 absolute top-4 left-4 md:top-6 md:left-6 z-20"
+            aria-label="Voltar para a página inicial"
+            title="Voltar para a página inicial"
+        >
+            <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="w-6 h-6"
+            >
+                <path d="m12 19-7-7 7-7" />
+                <path d="M19 12H5" />
+            </svg>
+        </button>
+
+        <div class="flex-grow w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col my-8 md:my-12">
+            <header class="text-center pb-8 flex-shrink-0 mt-8">
+                <h1 id="category-hub-title" class="text-3xl md:text-5xl font-black uppercase text-purple-400 tracking-tight">Disciplina</h1>
+                <p class="tech-font mt-2 text-sm md:text-base">// Selecione um tópico para estudar.</p>
+            </header>
+
+            <div id="deck-selection" class="flex-grow w-full">
+                <!-- Decks da disciplina serão inseridos aqui pelo JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- CORREÇÃO: Adicionada a classe 'flex' para ativar o alinhamento -->
+    <main
+        id="study-deck-view"
+        class="hidden flex-grow w-full flex flex-col justify-between items-center px-4 py-6 md:p-6 bg-gray-900/50 backdrop-blur-sm relative"
+    >
+        <button
+            id="back-to-hub"
+            class="p-2 md:p-3 bg-gray-800/70 rounded-full transition-all duration-300 focus:outline-none ring-1 ring-gray-600 backdrop-blur-sm hover:bg-gray-700 hover:ring-gray-400 absolute top-4 left-4 md:top-6 md:left-6 z-20"
+            aria-label="Voltar para a página principal"
+            title="Voltar para a página principal"
+        >
+            <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="w-6 h-6"
+            >
+                <path d="m12 19-7-7 7-7" />
+                <path d="M19 12H5" />
+            </svg>
+        </button>
+
+        <header class="text-center w-full mt-10 md:mt-4 mb-4 md:mb-8 flex-shrink-0">
+            <h1 id="study-title" class="text-2xl md:text-4xl font-black uppercase tracking-tight"></h1>
+            <p id="study-subtitle" class="tech-font mt-1 md:mt-2 text-xs md:text-base leading-tight md:leading-normal max-w-[280px] md:max-w-none mx-auto">// Navegue pelos cards e domine os conceitos!</p>
+        </header>
+        
+        <div class="flex-grow w-full flex flex-col justify-center items-center relative py-4">
+            <div
+                id="card-deck"
+                class="relative w-full max-w-sm h-full max-h-[60vh] min-h-[380px] md:min-h-[450px] flex items-center justify-center p-2"
+                
+            ></div>
+        </div>
+        
+        <div class="mt-4 md:mt-6 mb-2 flex flex-col items-center space-y-4 md:hidden flex-shrink-0">
+             <span
+                id="card-counter-mobile"
+                class="text-lg font-bold tech-font text-gray-300"
+                aria-live="polite"
+                aria-atomic="true"
+            ></span>
+            <div class="flex items-center space-x-6">
+                <button
+                    id="prev-btn-mobile"
+                    class="p-4 bg-gray-800/50 rounded-full transition-all duration-300 focus:outline-none ring-1 backdrop-blur-sm"
+                    aria-label="Card anterior"
+                    title="Card anterior"
+                >
+                    <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="24"
+                        height="24"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        class="w-6 h-6"
+                    >
+                        <path d="m15 18-6-6 6-6" />
+                    </svg>
+                </button>
+                <button
+                    id="next-btn-mobile"
+                    class="p-4 bg-gray-800/50 rounded-full transition-all duration-300 focus:outline-none ring-1 backdrop-blur-sm"
+                    aria-label="Próximo card"
+                    title="Próximo card"
+                >
+                    <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="24"
+                        height="24"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        class="w-6 h-6"
+                    >
+                        <path d="m9 18 6-6-6-6" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <div class="hidden md:flex mt-auto pt-4 flex-shrink-0 items-center justify-center w-full space-x-8">
+            <button
+                id="prev-btn"
+                class="p-3 lg:p-4 bg-gray-800/50 rounded-full transition-all duration-300 focus:outline-none ring-1 backdrop-blur-sm"
+                aria-label="Card anterior"
+                title="Card anterior"
+            >
+                <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class="w-6 h-6 lg:w-8 lg:h-8"
+                >
+                    <path d="m15 18-6-6 6-6" />
+                </svg>
+            </button>
+            <span
+                id="card-counter"
+                class="text-2xl lg:text-3xl font-bold tech-font text-gray-300 tracking-wider"
+                aria-live="polite"
+                aria-atomic="true"
+            ></span>
+            <button
+                id="next-btn"
+                class="p-3 lg:p-4 bg-gray-800/50 rounded-full transition-all duration-300 focus:outline-none ring-1 backdrop-blur-sm"
+                aria-label="Próximo card"
+                title="Próximo card"
+            >
+                <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class="w-6 h-6 lg:w-8 lg:h-8"
+                >
+                    <path d="m9 18 6-6-6-6" />
+                </svg>
+            </button>
+        </div>
+        
+    </main>
+        <footer class="w-full text-center p-4 flex-shrink-0 bg-[#0d1117] relative">
+            <div class="max-w-4xl mx-auto text-xs tech-font text-gray-500 space-y-1">
+                <p>
+                    Desenvolvido por Davi Cortelete (CEO &amp; Founder
+                    <a href="https://www.instagram.com/inteligenciarte.ia/" target="_blank" rel="noopener noreferrer" class="text-purple-400 hover:text-pink-400 transition-colors">@inteligenciarte.ia</a>).
+                </p>
+                <p>
+                    Direitos reservados para fins comerciais. Liberado para produção e uso independente sem fins lucrativos.
+                </p>
+            </div>
+        </footer>
+    <div id="modal-container">
+        <div
+            id="details-modal"
+            class="modal-wrapper fixed inset-0 bg-black bg-opacity-70 backdrop-blur-sm flex items-center justify-center p-4 z-50 hidden"
+        >
+            <div
+                class="modal-content-wrapper bg-[#161b22] rounded-lg shadow-2xl w-full max-w-2xl transform scale-95 flex flex-col"
+            >
+                <header
+                    class="modal-header p-4 flex justify-between items-center border-b border-gray-700"
+                >
+                    <h2
+                        id="details-modal-title"
+                        class="modal-title text-2xl font-bold tech-font text-gray-100"
+                    ></h2>
+                    <button
+                        class="close-modal-btn text-gray-400 hover:text-white text-3xl"
+                        aria-label="Fechar modal"
+                        title="Fechar"
+                    >
+                        &times;
+                    </button>
+                </header>
+                <div
+                    id="details-modal-content"
+                    class="modal-content p-6 max-h-[60vh] overflow-y-auto text-gray-300 prose prose-invert prose-p:my-2 prose-strong:text-white flex-grow"
+                ></div>
+                    <footer class="w-full text-center p-4 flex-shrink-0 bg-[#0d1117] relative">
+                        <div class="max-w-4xl mx-auto text-xs tech-font text-gray-500 space-y-1">
+                            <p>
+                                <a href="https://www.instagram.com/inteligenciarte.ia/" target="_blank" rel="noopener noreferrer" class="text-purple-400 hover:text-pink-400 transition-colors">@inteligenciarte.ia</a>
+                            </p>
+                        </div>
+                    </footer>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="assets/js/script.js"></script>
+
+</body>
+</html>
